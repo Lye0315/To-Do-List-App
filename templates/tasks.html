@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Tasks</h2>
+
+<form action="/add" method="POST">
+    <input type="text" name="description" placeholder="New task" required>
+    <button type="submit">Add</button>
+</form>
+
+{% for task in tasks %}
+<h4>
+    <form action="{{ url_for('tasks.complete_task', id=task.id) }}" method="POST" style="display:inline;">
+        <input type="checkbox" onchange="this.form.submit()" 
+        {% if task.is_complete %}checked{% endif %}>
+    </form>
+
+    {%if task.is_complete%}
+    <s>{{task.description}}</s>
+    {%else%}
+    {{task.description}}
+    {% endif %}
+
+    <a href="{{ url_for('tasks.delete_task', id=task.id) }}">🗑</a>
+</h4>
+{% endfor %}
+
+{% endblock %}
